@@ -11,9 +11,9 @@
 
 <br/>
 
-<img src="demo.gif" alt="SemDiff in action" width="720"/>
+<img src="demo.gif" alt="SemDiff turning a staged git diff into a summary with a risk alert" width="720"/>
 
-*A messy 200-line git diff transformed into a clean, structured summary in seconds.*
+*A messy git diff turned into a clean, structured summary. Recorded with a sample AI response; yours will vary by model.*
 
 </div>
 
