@@ -14,5 +14,8 @@ dependencies = [
     "pyperclip>=1.8.2",
 ]
 
+[tool.setuptools]
+py-modules = ["main", "ai_client", "git_utils", "output_formatter"]
+
 [project.scripts]
 semdiff = "main:app"

@@ -11,6 +11,8 @@ def get_staged_diff() -> str:
             ["git", "diff", "--staged"],
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=True,
         )
         diff_text: str = result.stdout
@@ -48,7 +50,8 @@ def check_for_breaking_changes(diff_text: str) -> bool:
 
     for file in files_touched:
         for pattern in RISK_PATTERNS:
-            if re.match(pattern, file, re.IGNORECASE):
+            # Match at the start of any folder or file name, so nested files count too
+            if re.search(rf"(?:^|/)(?:{pattern})", file, re.IGNORECASE):
                 return True
 
     return False
